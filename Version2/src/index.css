@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS for Observability Lab */
+
+/* Base styles */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gray-900 text-gray-100 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Glass panel effect */
+  .glass-panel {
+    @apply bg-gray-800/80 backdrop-blur-lg border border-gray-700 rounded-lg;
+  }
+  
+  /* Service node styles */
+  .service-node {
+    @apply rounded-full px-4 py-2 text-sm font-medium transition-all duration-300;
+  }
+  
+  .service-node-healthy {
+    @apply bg-green-500/20 text-green-400 border border-green-500/30;
+  }
+  
+  .service-node-degraded {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+  
+  .service-node-unhealthy {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+  
+  /* Metric chart container */
+  .metric-chart {
+    @apply bg-gray-800 rounded-lg p-4 min-h-[300px];
+  }
+  
+  /* Trace waterfall */
+  .trace-waterfall {
+    @apply relative h-16 bg-gray-800 rounded;
+  }
+  
+  .trace-span {
+    @apply absolute h-full rounded-l border-r border-gray-600 transition-all duration-300;
+  }
+  
+  /* Log entry */
+  .log-entry {
+    @apply p-3 rounded border-l-4 text-sm font-mono transition-all duration-200;
+  }
+  
+  .log-entry-DEBUG {
+    @apply border-gray-600 text-gray-400;
+  }
+  
+  .log-entry-INFO {
+    @apply border-blue-500 text-blue-400;
+  }
+  
+  .log-entry-WARN {
+    @apply border-yellow-500 text-yellow-400;
+  }
+  
+  .log-entry-ERROR {
+    @apply border-red-500 text-red-400;
+  }
+  
+  /* Status badge */
+  .status-badge {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .status-badge-OK {
+    @apply bg-green-500/20 text-green-400;
+  }
+  
+  .status-badge-ERROR {
+    @apply bg-red-500/20 text-red-400;
+  }
+  
+  .status-badge-TIMEOUT {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+  
+  .status-badge-SLOW {
+    @apply bg-purple-500/20 text-purple-400;
+  }
+  
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-500 focus:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-700 text-gray-100 hover:bg-gray-600 focus:ring-gray-500;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-500 focus:ring-red-500;
+  }
+  
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-500 focus:ring-green-500;
+  }
+  
+  /* Animation classes */
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-flow {
+    animation: flow 2s linear infinite;
+  }
+  
+  /* Custom animations */
+  @keyframes flow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-700 overflow-hidden;
+  }
+  
+  .progress-bar-fill {
+    @apply h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300;
+  }
+  
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm bg-gray-800 text-gray-100 rounded-lg shadow-lg whitespace-nowrap;
+  }
+  
+  /* Card */
+  .card {
+    @apply bg-gray-800 rounded-lg p-6 shadow-lg;
+  }
+  
+  .card-title {
+    @apply text-lg font-semibold text-gray-100 mb-4;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  /* Text utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Gradient utilities */
+  .bg-glass {
+    @apply bg-gray-800/80 backdrop-blur-lg;
+  }
+  
+  .border-glow {
+    @apply border border-gray-700 shadow-inner shadow-gray-700/50;
+  }
+  
+  /* Sizes */
+  .w-side {
+    width: 280px;
+  }
+  
+  .h-nav {
+    height: 64px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .w-side {
+    width: 100%;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
